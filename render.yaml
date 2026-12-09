@@ -1,0 +1,22 @@
+# Optional Render Blueprint: Render can create the backend from this file.
+# You can also create the service by hand (see README, "Deploy").
+services:
+  - type: web
+    name: briefready-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: GEMINI_API_KEY
+        sync: false          # you paste the real key in the Render dashboard
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+      - key: CLIENT_URL
+        sync: false          # your Vercel/Netlify URL, e.g. https://briefready.vercel.app
+      - key: RATE_LIMIT_PER_MIN
+        value: 20
